@@ -1,0 +1,4 @@
+# Bundle patch: mounts dsh-psd-preview when installed as a profile bundle.
+- insert:
+    - id: psd-preview
+      name: dsh-psd-preview

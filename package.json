@@ -1,0 +1,56 @@
+{
+  "name": "dsh-psd-preview",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Minimal PSD/PSB preview plugin for DeepSeek Harness right sidebar: composite view, zoom/pan, background toggle, and collapsible layer visibility tree.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jipika/dsh-psd-preview.git"
+  },
+  "homepage": "https://github.com/jipika/dsh-psd-preview#readme",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "psd",
+    "psb",
+    "preview"
+  ],
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-sidebar-documentpreview"
+      ],
+      "platform": "web"
+    }
+  },
+  "meta": {
+    "title": "PSD 预览",
+    "description": "在右侧边栏直接预览 .psd / .psb 文件：合成图、缩放拖拽、背景切换与图层显隐开关。"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/host.test.mjs tests/compositor.test.mjs && node tests/browser.e2e.mjs"
+  },
+  "engines": {
+    "node": ">=22.19"
+  }
+}
