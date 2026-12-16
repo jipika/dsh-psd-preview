@@ -25,7 +25,9 @@ const ESBUILD_CANDIDATES = [
 ].filter(Boolean)
 const AG_PSD_NODE_MODULES =
   process.env.AG_PSD_NODE_MODULES ||
-  path.join(HOME, '.dsh/skills/design-to-psd/node_modules')
+  (fs.existsSync(path.join(ROOT, 'node_modules/ag-psd'))
+    ? path.join(ROOT, 'node_modules')
+    : path.join(HOME, '.dsh/skills/design-to-psd/node_modules'))
 
 function loadEsbuild() {
   for (const candidate of ESBUILD_CANDIDATES) {

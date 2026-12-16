@@ -1,6 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { createFileHandler, FILE_PATH, apply } from '../lib/index.js'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { createFileHandler, FILE_PATH, DESIGN_TO_PSD_SKILL_NAME, parseSkillMarkdown, registerDesignToPsdSkill, apply } from '../lib/index.js'
 
 function makeMockCtx({ bytes = new Uint8Array(), version = 'v1', live = true, statErr = null } = {}) {
   const calls = []
@@ -122,4 +124,36 @@ test('maps workspace-file errors to 404 and 400', async () => {
     new Request('http://localhost/api/psd-preview.file?sessionId=sess-1&path=/dir')
   )
   assert.equal(r400.status, 400)
+})
+
+test('apply registers bundled design-to-psd skill with resolved script paths', () => {
+  const { ctx } = makeMockCtx()
+  const registered = []
+  ctx.skills = {
+    register(spec) {
+      registered.push(spec)
+      return () => {}
+    },
+  }
+  ctx.inject = (deps, cb) => {
+    if (deps.includes('skills')) cb(ctx)
+  }
+
+  apply(ctx)
+  assert.equal(registered.length, 1)
+  const spec = registered[0]
+  assert.equal(spec.name, DESIGN_TO_PSD_SKILL_NAME)
+  assert.equal(spec.source, 'bundled')
+  assert.ok(spec.description.includes('PSD'))
+  assert.equal(spec.resourceBase?.kind, 'directory')
+  const expectedSkillDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../skills/design-to-psd')
+  assert.equal(spec.resourceBase.path, expectedSkillDir)
+  assert.ok(spec.content.includes(`${expectedSkillDir}/scripts/html-to-psd.mjs`))
+  assert.ok(!spec.content.includes('~/.dsh/skills/design-to-psd'))
+})
+
+test('registerDesignToPsdSkill safely no-ops when skills service is absent', () => {
+  const { ctx } = makeMockCtx()
+  assert.equal(registerDesignToPsdSkill(ctx), undefined)
+  assert.equal(parseSkillMarkdown('no frontmatter here'), null)
 })

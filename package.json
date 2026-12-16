@@ -1,8 +1,8 @@
 {
   "name": "dsh-psd-preview",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
-  "description": "Minimal PSD/PSB preview plugin for DeepSeek Harness right sidebar: composite view, zoom/pan, background toggle, and collapsible layer visibility tree.",
+  "description": "PSD/PSB right-sidebar preview & bundled design-to-psd dual-engine skill (HTML to layered PSD + AI/flat image decomposition to editable PSD) for DeepSeek Harness.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -15,13 +15,20 @@
     "deepseek-harness",
     "psd",
     "psb",
-    "preview"
+    "preview",
+    "design-to-psd",
+    "skill"
   ],
   "main": "./lib/index.js",
   "exports": {
     ".": "./lib/index.js",
     "./client": "./lib/client.js",
     "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "ag-psd": "^31.0.2",
+    "playwright-core": "^1.56.1",
+    "pngjs": "^7.0.0"
   },
   "dsh": {
     "bundle": {
@@ -36,15 +43,17 @@
     }
   },
   "meta": {
-    "title": "PSD 预览",
-    "description": "在右侧边栏直接预览 .psd / .psb 文件：合成图、缩放拖拽、背景切换与图层显隐开关。"
+    "title": "PSD 预览与生成",
+    "description": "右侧边栏直接预览 .psd / .psb（合成图、缩放拖拽、图层显隐），并内置 design-to-psd 双引擎分层可编辑 PSD 生成与拆层技能。"
   },
   "files": [
     "lib/index.js",
     "lib/client.js",
+    "skills",
     "cordis.patch.yml",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "!**/*.bak*"
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
